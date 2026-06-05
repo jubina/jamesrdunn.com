@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.R. Dunn — AI & Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --text3: #5a5a72;
+  --accent: #6c63ff;
+  --accent2: #9d97ff;
+  --accent-glow: rgba(108,99,255,0.15);
+  --green: #3dd68c;
+  --amber: #f59e0b;
+  --red: #f87171;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Grid noise overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(10,10,15,0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent2); }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text2);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 3rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero-content { max-width: 720px; }
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.2s forwards;
+}
+h1 em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text2);
+  line-height: 1.75;
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.3s forwards;
+}
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.4s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: #7c74ff; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: transparent;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--accent2); transform: translateY(-1px); }
+
+/* ── Sections ── */
+section {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 3rem;
+}
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 520px;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── Projects ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.project-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+  transform: translateY(-2px);
+}
+.project-card:hover::before { opacity: 1; }
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.project-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(108,99,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.project-arrow {
+  color: var(--text3);
+  font-size: 1.1rem;
+  transition: color 0.2s, transform 0.2s;
+}
+.project-card:hover .project-arrow { color: var(--accent2); transform: translate(2px, -2px); }
+.project-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.65;
+  font-weight: 300;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text3);
+  letter-spacing: 0.02em;
+}
+.tag-accent {
+  background: var(--accent-glow);
+  border-color: rgba(108,99,255,0.25);
+  color: var(--accent2);
+}
+
+/* ── Dashboard embed ── */
+.dashboard-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.dashboard-header {
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dashboard-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.dashboard-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  margin-right: 6px;
+  box-shadow: 0 0 6px var(--green);
+  animation: pulse 2s infinite;
+}
+.dashboard-body {
+  padding: 1.75rem;
+}
+
+/* ── Skills ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.skill-group {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.skill-group-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.skill-item {
+  font-size: 0.85rem;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+/* ── About / contact ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.about-text p {
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.contact-link:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+.contact-link-icon {
+  font-size: 1rem;
+  width: 32px;
+  text-align: center;
+  color: var(--accent2);
+}
+.contact-link-label {
+  font-size: 0.75rem;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 1px;
+}
+.contact-link-value {
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text3);
+  letter-spacing: 0.04em;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Chart styles ── */
+.chart-metric-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.chart-metric {
+  background: var(--bg3);
+  border-radius: 8px;
+  padding: 0.875rem 1rem;
+}
+.chart-metric-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.chart-metric-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.chart-metric-sub {
+  font-size: 0.72rem;
+  color: var(--text3);
+  margin-top: 2px;
+}
+.chart-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.chart-panel {
+  background: var(--bg3);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+.chart-panel-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+}
+.chart-legend-item { display: flex; align-items: center; gap: 5px; }
+.chart-legend-swatch { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .chart-metric-row { grid-template-columns: repeat(2, 1fr); }
+  .chart-two-col { grid-template-columns: 1fr; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">J.R. <span>Dunn</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div style="position:relative;z-index:1;">
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for work</div>
+    <h1>AI &amp; Data<br><em>Engineer</em></h1>
+    <p class="hero-desc">I build production AI agent systems and data pipelines — not demos. From MCP servers with live remote endpoints to algo trading bots that fire real signals on first run.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View projects ↓</a>
+      <a href="https://github.com/jubina" target="_blank" rel="noopener" class="btn-outline">GitHub ↗</a>
+      <a href="https://linkedin.com/in/james-dunn-18b34825" target="_blank" rel="noopener" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2>Featured projects</h2>
+  <p class="section-sub">Three production systems — each one live, tested, and doing real work.</p>
+
+  <div class="projects-grid">
+
+    <a href="https://github.com/jubina/DunnHub" target="_blank" rel="noopener" class="project-card">
+      <div class="project-card-header">
+        <div class="project-icon">⚙</div>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div>
+        <div class="project-name">DunnHub</div>
+        <p class="project-desc">Production MCP server with 24 tools, token-based auth, remote HTTPS endpoint via Cloudflare Tunnel, SQLite backend, and local LLM routing via Ollama. A full agent architecture built from scratch and used daily.</p>
+      </div>
+      <div class="project-tags">
+        <span class="tag tag-accent">FastMCP</span>
+        <span class="tag tag-accent">Python</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">Cloudflare</span>
+        <span class="tag">Claude API</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/jubina/Algo-Trading" target="_blank" rel="noopener" class="project-card">
+      <div class="project-card-header">
+        <div class="project-icon">📈</div>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div>
+        <div class="project-name">Algo-Trading</div>
+        <p class="project-desc">BTC/ETH pairs trading bot using z-score mean reversion. Fired a SHORT signal at Z+2.71 on first run against live market data. Prop-firm-aware risk layer with 2% daily drawdown hard limit.</p>
+      </div>
+      <div class="project-tags">
+        <span class="tag tag-accent">Python</span>
+        <span class="tag tag-accent">SQLite</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">yfinance</span>
+        <span class="tag">Paper trading</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/jubina/dbt-steam-analytics" target="_blank" rel="noopener" class="project-card">
+      <div class="project-card-header">
+        <div class="project-icon">🎮</div>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div>
+        <div class="project-name">Steam Analytics</div>
+        <p class="project-desc">dbt + BigQuery gaming analytics pipeline. Three-layer architecture — staging, dimension, fact — with 15 passing data tests, documented schema, and live visualizations. Answers: which games gave the best value per dollar?</p>
+      </div>
+      <div class="project-tags">
+        <span class="tag tag-accent">dbt</span>
+        <span class="tag tag-accent">BigQuery</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Data modeling</span>
+        <span class="tag">Schema tests</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── DASHBOARD ── -->
+<section id="dashboard">
+  <div class="section-label">Live data</div>
+  <h2>Gaming analytics dashboard</h2>
+  <p class="section-sub">Built on the Steam Analytics dbt pipeline. Real data, running in BigQuery.</p>
+
+  <div class="dashboard-wrap">
+    <div class="dashboard-header">
+      <div>
+        <div class="dashboard-title"><span class="status-dot"></span>Steam library analysis</div>
+        <div class="dashboard-subtitle">dbt_jdunn.fct_playtime · BigQuery · 25 games</div>
+      </div>
+      <a href="https://github.com/jubina/dbt-steam-analytics" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--text3);text-decoration:none;letter-spacing:0.05em;">View source ↗</a>
+    </div>
+    <div class="dashboard-body">
+
+      <div class="chart-metric-row">
+        <div class="chart-metric">
+          <div class="chart-metric-label">Total games</div>
+          <div class="chart-metric-value">25</div>
+          <div class="chart-metric-sub">in library</div>
+        </div>
+        <div class="chart-metric">
+          <div class="chart-metric-label">Total hours</div>
+          <div class="chart-metric-value">3,507</div>
+          <div class="chart-metric-sub">across all games</div>
+        </div>
+        <div class="chart-metric">
+          <div class="chart-metric-label">Avg cost/hour</div>
+          <div class="chart-metric-value">$0.47</div>
+          <div class="chart-metric-sub">paid games only</div>
+        </div>
+        <div class="chart-metric">
+          <div class="chart-metric-label">Most played</div>
+          <div class="chart-metric-value">623h</div>
+          <div class="chart-metric-sub">7 Days to Die</div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg3);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
+        <div class="chart-panel-label">Hours played — top 15 games</div>
+        <div style="position:relative;width:100%;height:420px;">
+          <canvas id="c1" role="img" aria-label="Horizontal bar chart of top 15 games by hours played">Top games by hours played.</canvas>
+        </div>
+      </div>
+
+      <div class="chart-two-col">
+        <div class="chart-panel">
+          <div class="chart-panel-label">Playtime by genre</div>
+          <div class="chart-legend" id="gl"></div>
+          <div style="position:relative;width:100%;height:220px;">
+            <canvas id="c2" role="img" aria-label="Donut chart of playtime by genre">Genre breakdown.</canvas>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-label">Engagement tiers</div>
+          <div class="chart-legend" id="el"></div>
+          <div style="position:relative;width:100%;height:220px;">
+            <canvas id="c3" role="img" aria-label="Donut chart of games by engagement tier">Engagement breakdown.</canvas>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg3);border-radius:8px;padding:1rem 1.25rem;">
+        <div class="chart-panel-label">Cost per hour vs hours played (bubble size = purchase price · purple = roguelike)</div>
+        <div style="position:relative;width:100%;height:320px;">
+          <canvas id="c4" role="img" aria-label="Scatter plot of cost per hour versus hours played for paid games">Value scatter plot.</canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label">Stack</div>
+  <h2>Technical skills</h2>
+  <p class="section-sub">8+ years enterprise experience across the full data stack.</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-name">AI / Agents</div>
+      <div class="skill-list">
+        <span class="skill-item">MCP / FastMCP</span>
+        <span class="skill-item">Ollama / local LLMs</span>
+        <span class="skill-item">Agent orchestration</span>
+        <span class="skill-item">Claude API</span>
+        <span class="skill-item">LangChain concepts</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Data Engineering</div>
+      <div class="skill-list">
+        <span class="skill-item">SQL (Snowflake, BigQuery, Redshift, Postgres)</span>
+        <span class="skill-item">Python (pandas, httpx, numpy)</span>
+        <span class="skill-item">dbt</span>
+        <span class="skill-item">ETL / ELT pipelines</span>
+        <span class="skill-item">Data modeling</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">BI & Analytics</div>
+      <div class="skill-list">
+        <span class="skill-item">Power BI / DAX</span>
+        <span class="skill-item">Microsoft Fabric</span>
+        <span class="skill-item">Looker Studio</span>
+        <span class="skill-item">Semantic models</span>
+        <span class="skill-item">Executive dashboards</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Infrastructure</div>
+      <div class="skill-list">
+        <span class="skill-item">Cloudflare Tunnel</span>
+        <span class="skill-item">FastAPI / REST</span>
+        <span class="skill-item">SQLite</span>
+        <span class="skill-item">Git / GitHub</span>
+        <span class="skill-item">Linux / Bash</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Marketing Analytics</div>
+      <div class="skill-list">
+        <span class="skill-item">GA4 / GTM</span>
+        <span class="skill-item">Full-funnel attribution</span>
+        <span class="skill-item">Salesforce CRM</span>
+        <span class="skill-item">UTM governance</span>
+        <span class="skill-item">GDPR / CCPA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Background</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Senior Data Analyst and Analytics Engineer with 8+ years of enterprise experience. My career has a consistent pattern: enter a broken or immature analytics environment, restore data trust, and leave behind governed, self-service systems that don't need me to function.</p>
+      <p>More recently I've been building AI agent infrastructure independently — DunnHub is a production MCP server I use daily, and it's also the clearest demonstration I know of what real agent architecture looks like versus what people put in slide decks.</p>
+      <p>U.S. Navy veteran. Based in Port St. Lucie, FL. Open to remote roles — contract or permanent.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:jdunn70@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        <div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">jdunn70@gmail.com</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/james-dunn-18b34825" target="_blank" rel="noopener" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">james-dunn-18b34825</span>
+        </div>
+      </a>
+      <a href="https://github.com/jubina" target="_blank" rel="noopener" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        <div>
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">github.com/jubina</span>
+        </div>
+      </a>
+      <a href="/JR_Dunn_AI_Engineer_Resume.pdf" class="contact-link">
+        <span class="contact-link-icon">↓</span>
+        <div>
+          <span class="contact-link-label">Resume</span>
+          <span class="contact-link-value">Download PDF</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">© 2026 James R. Dunn</span>
+  <span class="footer-text">Port St. Lucie, FL · Remote</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const games = [
+  {t:"7 Days to Die",g:"survival",h:623.7,p:44.99,cph:0.072,eng:"Obsessed",rogue:false},
+  {t:"Stardew Valley",g:"simulation",h:412.8,p:14.99,cph:0.036,eng:"Obsessed",rogue:false},
+  {t:"Dota 2",g:"strategy",h:342.5,p:0,cph:0,eng:"Obsessed",rogue:false},
+  {t:"Baldur's Gate 3",g:"rpg",h:312.5,p:59.99,cph:0.192,eng:"Obsessed",rogue:false},
+  {t:"Terraria",g:"sandbox",h:289.4,p:9.99,cph:0.035,eng:"Obsessed",rogue:false},
+  {t:"Counter-Strike 2",g:"action",h:218.0,p:0,cph:0,eng:"Obsessed",rogue:false},
+  {t:"Elden Ring",g:"rpg",h:201.4,p:59.99,cph:0.298,eng:"Obsessed",rogue:false},
+  {t:"Oxygen Not Included",g:"simulation",h:187.3,p:24.99,cph:0.133,eng:"Obsessed",rogue:false},
+  {t:"Slay the Spire",g:"card game",h:156.3,p:24.99,cph:0.160,eng:"Obsessed",rogue:true},
+  {t:"The Witcher 3",g:"rpg",h:134.7,p:39.99,cph:0.297,eng:"Obsessed",rogue:false},
+  {t:"Deep Rock Galactic",g:"shooter",h:118.4,p:29.99,cph:0.253,eng:"Obsessed",rogue:false},
+  {t:"Hades",g:"roguelike",h:93.6,p:24.99,cph:0.267,eng:"Invested",rogue:true},
+  {t:"Cyberpunk 2077",g:"rpg",h:87.3,p:59.99,cph:0.687,eng:"Invested",rogue:false},
+  {t:"Sekiro",g:"action",h:71.2,p:59.99,cph:0.843,eng:"Invested",rogue:false},
+  {t:"Vampire Survivors",g:"roguelike",h:67.8,p:4.99,cph:0.074,eng:"Invested",rogue:true},
+  {t:"Prison Architect",g:"simulation",h:67.4,p:29.99,cph:0.445,eng:"Invested",rogue:false},
+  {t:"Disco Elysium",g:"rpg",h:58.4,p:39.99,cph:0.685,eng:"Invested",rogue:false},
+  {t:"Dead Cells",g:"roguelike",h:44.7,p:24.99,cph:0.559,eng:"Invested",rogue:true},
+  {t:"Outer Wilds",g:"adventure",h:38.6,p:24.99,cph:0.647,eng:"Invested",rogue:false},
+  {t:"Hades II",g:"roguelike",h:31.2,p:29.99,cph:0.961,eng:"Invested",rogue:true},
+  {t:"Inscryption",g:"card game",h:28.1,p:19.99,cph:0.711,eng:"Invested",rogue:true},
+  {t:"Portal 2",g:"puzzle",h:24.7,p:9.99,cph:0.404,eng:"Invested",rogue:false},
+  {t:"Weird West",g:"rpg",h:22.8,p:39.99,cph:1.754,eng:"Invested",rogue:false},
+  {t:"Portal",g:"puzzle",h:12.3,p:9.99,cph:0.812,eng:"Played",rogue:false},
+  {t:"NORCO",g:"adventure",h:6.2,p:14.99,cph:2.418,eng:"Played",rogue:false},
+];
+
+const PURPLE = '#7c74ff', TEAL = '#3dd68c', CORAL = '#f87171', AMBER = '#f59e0b';
+const textC = 'rgba(144,144,168,0.9)', gridC = 'rgba(255,255,255,0.06)';
+
+const top15 = games.slice(0,15);
+new Chart(document.getElementById('c1'),{
+  type:'bar',
+  data:{
+    labels:top15.map(g=>g.t),
+    datasets:[{
+      data:top15.map(g=>Math.round(g.h*10)/10),
+      backgroundColor:top15.map(g=>g.rogue?'rgba(248,113,113,0.8)':'rgba(124,116,255,0.8)'),
+      borderRadius:3,
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.x.toFixed(1)} hrs`}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:textC,callback:v=>v+'h'}},
+      y:{grid:{display:false},ticks:{color:textC,font:{size:11}}}
+    }
+  }
+});
+
+const gm={};
+games.forEach(g=>{gm[g.g]=(gm[g.g]||0)+g.h;});
+const ge=Object.entries(gm).sort((a,b)=>b[1]-a[1]);
+const gc=['#7c74ff','#3dd68c','#378ADD','#f87171','#D4537E','#f59e0b','#5DCAA5','#888780','#B4B2A9'];
+const gl=document.getElementById('gl');
+ge.forEach((e,i)=>{gl.innerHTML+=`<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:${gc[i%gc.length]}"></span>${e[0]} (${Math.round(e[1])}h)</span>`;});
+new Chart(document.getElementById('c2'),{
+  type:'doughnut',
+  data:{labels:ge.map(e=>e[0]),datasets:[{data:ge.map(e=>Math.round(e[1])),backgroundColor:gc,borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed}h`}}}}
+});
+
+const em={};
+games.forEach(g=>{em[g.eng]=(em[g.eng]||0)+1;});
+const eo=['Obsessed','Invested','Played'];
+const ec=['#7c74ff','#3dd68c','#f59e0b'];
+const el=document.getElementById('el');
+eo.forEach((e,i)=>{el.innerHTML+=`<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:${ec[i]}"></span>${e} (${em[e]})</span>`;});
+new Chart(document.getElementById('c3'),{
+  type:'doughnut',
+  data:{labels:eo,datasets:[{data:eo.map(e=>em[e]),backgroundColor:ec,borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed} games`}}}}
+});
+
+const paid=games.filter(g=>g.p>0);
+new Chart(document.getElementById('c4'),{
+  type:'bubble',
+  data:{datasets:[{
+    data:paid.map(g=>({x:Math.round(g.h*10)/10,y:Math.round(g.cph*1000)/1000,r:Math.max(4,Math.sqrt(g.p)*1.8)})),
+    backgroundColor:paid.map(g=>g.rogue?'rgba(248,113,113,0.7)':'rgba(124,116,255,0.7)'),
+    borderColor:paid.map(g=>g.rogue?'#f87171':'#7c74ff'),
+    borderWidth:1,
+  }]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const g=paid[ctx.dataIndex];return[g.t,`${g.h}h played`,`$${g.cph.toFixed(2)}/hr`,`$${g.p} purchase`];}}}},
+    scales:{
+      x:{title:{display:true,text:'Hours played',color:textC},grid:{color:gridC},ticks:{color:textC,callback:v=>v+'h'},min:0},
+      y:{title:{display:true,text:'Cost per hour ($)',color:textC},grid:{color:gridC},ticks:{color:textC,callback:v=>'$'+v.toFixed(2)},min:-0.1,max:2.8}
+    }
+  }
+});
+</script>
+</body>
+</html>
